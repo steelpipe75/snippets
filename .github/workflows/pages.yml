@@ -31,10 +31,15 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Stage site files
+        run: |
+          mkdir -p _site/2026_1221_Qiita
+          cp -r 2026_1221_Qiita/. _site/2026_1221_Qiita/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "2026_1221_Qiita"
+          path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment
